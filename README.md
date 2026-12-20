@@ -8,6 +8,12 @@ Frontend: `../ai-saas-backend-frontend`.
 
 Diagrams: [docs/architecture.html](docs/architecture.html) (components) and [docs/chat-sequence.html](docs/chat-sequence.html) (chat send with quota check).
 
+![Architecture](docs/img/architecture.png)
+
+![Chat message with quota check](docs/img/chat-sequence.png)
+
+*Chat send with quota check (sequence).*
+
 Every route needs a JWT (global `JwtAuthGuard`) unless marked `@Public()`. Routes under `/orgs/:orgId/...` also pass `OrgGuard`, which checks membership of the caller in that org (403 otherwise) and optionally the role via `@Roles`. Services always filter by the internal org id.
 
 - Client -> `JwtAuthGuard` (Bearer JWT, `sub` = user `public_id`, user looked up in DB)
